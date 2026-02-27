@@ -8,7 +8,10 @@ export default function StudentList() {
   const selectedId = useClassroomStore((s) => s.selectedClassroomId)
   const moveStudent = useClassroomStore((s) => s.moveStudent)
   const removeStudent = useClassroomStore((s) => s.removeStudent)
-
+  const toggleAttendance = useClassroomStore((s) => s.toggleAttendance)
+//   const toggleAttendance = useClassroomStore(
+//     (s) => s.toggleAttendance
+//     )
   const filtered = students.filter(
     (s) => s.classroomId === selectedId
   )
@@ -20,7 +23,7 @@ export default function StudentList() {
       </p>
     )
   }
-
+  
   return (
     <div className="space-y-4">
       {filtered.map((s) => (
@@ -30,8 +33,16 @@ export default function StudentList() {
         >
           <span className="font-medium text-gray-800">
             {s.name}
-          </span>
-
+          </span> <button
+  onClick={() => toggleAttendance(s.id)}
+  className={`px-3 py-1 rounded text-white ${
+    s.attendance === "present"
+      ? "bg-green-500"
+      : "bg-gray-500"
+  }`}
+>
+  {s.attendance}
+</button> 
           <div className="flex text-gray-900 items-center gap-3">
             <select
               value={s.classroomId}
@@ -46,7 +57,7 @@ export default function StudentList() {
                 </option>
               ))}
             </select>
-
+     
             <button
               onClick={() => removeStudent(s.id)}
               className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
